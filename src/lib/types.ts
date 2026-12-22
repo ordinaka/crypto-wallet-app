@@ -9,7 +9,8 @@ export type NavSection =
   | "transactions"
   | "market"
   | "stocks"
-  | "security";
+  | "security"
+  | "grant";
 
 export type ChainId = "ethereum" | "bsc" | "polygon" | "solana" | "bitcoin";
 

@@ -17,6 +17,8 @@ import { SwapView } from "./SwapView";
 import { ToastContainer } from "./ToastContainer";
 import { TopTickerBar } from "./TopTickerBar";
 import { TransactionsView } from "./TransactionsView";
+import { GrantView } from "./GrantView";
+
 
 function ActiveViewRouter() {
   const { activeSection } = useWallet();
@@ -34,6 +36,8 @@ function ActiveViewRouter() {
       return <ReceiveView />;
     case "deposit":
       return <DepositView />;
+    case "grant":
+      return <GrantView />;
     case "swap":
       return <SwapView />;
     case "transactions":

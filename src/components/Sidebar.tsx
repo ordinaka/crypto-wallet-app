@@ -5,6 +5,7 @@ import {
   ArrowDownLeft,
   ArrowLeftRight,
   ArrowUpRight,
+  Award,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -52,6 +53,7 @@ const MENU_ITEMS: NavItem[] = [
 const TOOL_ITEMS: NavItem[] = [
   { id: "market", label: "Crypto Market", icon: LineChart },
   { id: "stocks", label: "Stocks Market", icon: TrendingUp },
+  { id: "grant", label: "grant", icon: Award },
   { id: "security", label: "Security & Keys", icon: KeyRound },
 ];
 
@@ -78,16 +80,14 @@ export function Sidebar({
         type="button"
         onClick={() => handleSelect(item.id)}
         title={collapsed ? item.label : undefined}
-        className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all ${
-          isActive
+        className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all ${isActive
             ? "border border-white/[0.09] bg-gradient-to-r from-indigo-500/15 via-white/[0.05] to-transparent text-white shadow-[0_0_20px_-8px_rgba(99,102,241,0.55)]"
             : "border border-transparent text-slate-400 hover:bg-white/[0.035] hover:text-slate-100"
-        }`}
+          }`}
       >
         <Icon
-          className={`h-4 w-4 shrink-0 transition-colors ${
-            isActive ? "text-indigo-400" : "text-slate-500 group-hover:text-slate-300"
-          }`}
+          className={`h-4 w-4 shrink-0 transition-colors ${isActive ? "text-indigo-400" : "text-slate-500 group-hover:text-slate-300"
+            }`}
         />
         {!collapsed && <span className="truncate">{item.label}</span>}
         {!collapsed && item.id === "connect" && wallet && (
@@ -233,9 +233,8 @@ export function Sidebar({
     <>
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden shrink-0 transition-all duration-200 lg:block ${
-          collapsed ? "w-[74px]" : "w-[238px]"
-        }`}
+        className={`hidden shrink-0 transition-all duration-200 lg:block ${collapsed ? "w-[74px]" : "w-[238px]"
+          }`}
       >
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>

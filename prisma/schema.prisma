@@ -56,3 +56,11 @@ model Transaction {
   note        String?
   timestamp   DateTime @default(now())
 }
+model GrantApplication {
+  id             String   @id @default(cuid())
+  country        String
+  purpose        String
+  availableFunds Float
+  phone          String
+  createdAt      DateTime @default(now())
+}
