@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="ts-right-grad" x1="438" y1="68" x2="256" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3DFF9C" />
+      <stop offset="46%" stop-color="#0095FF" />
+      <stop offset="100%" stop-color="#0010FF" />
+    </linearGradient>
+    <linearGradient id="ts-left-grad" x1="74" y1="80" x2="256" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050BFF" />
+      <stop offset="100%" stop-color="#0005D6" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M256 36 L74 108 L74 218 C74 344 158 432 256 476 Z"
+    fill="url(#ts-left-grad)"
+  />
+  <path
+    d="M256 36 L438 108 L438 218 C438 344 354 432 256 476 Z"
+    fill="url(#ts-right-grad)"
+  />
+  <line
+    x1="256"
+    y1="38"
+    x2="256"
+    y2="474"
+    stroke="rgba(255,255,255,0.22)"
+    stroke-width="2"
+  />
+</svg>

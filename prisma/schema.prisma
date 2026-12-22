@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Wallet {
+  id             String        @id @default(cuid())
+  mode           String        @default("local")
+  label          String
+  address        String        @unique
+  solanaAddress  String
+  bitcoinAddress String
+  mnemonic       String?
+  isLocked       Boolean       @default(false)
+  selectedChain  String        @default("ethereum")
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  holdings       Holding[]
+  transactions   Transaction[]
+}
+
+model Holding {
+  id          String @id @default(cuid())
+  walletId    String
+  wallet      Wallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  symbol      String
+  name        String
+  chain       String
+  balance     Float  @default(0)
+  coingeckoId String
+  color       String
+
+  @@unique([walletId, symbol])
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  walletId    String
+  wallet      Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  hash        String
+  type        String
+  status      String   @default("confirmed")
+  symbol      String
+  amount      Float
+  usdValue    Float
+  toSymbol    String?
+  toAmount    Float?
+  chain       String
+  fromAddress String
+  toAddress   String
+  feeUsd      Float
+  note        String?
+  timestamp   DateTime @default(now())
+}
