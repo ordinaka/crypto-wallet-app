@@ -426,7 +426,7 @@ export function GrantView() {
                                     {selectedCountry?.currency}
                                     {funds}
                                 </span>
-                                ).
+                                ) for verification and withdrawal of your requested grant.
                             </p>
                         </div>
 

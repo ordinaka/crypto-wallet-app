@@ -183,35 +183,39 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         // ignore parse errors
       }
 
-      try {
-        const query = localWallet?.address
-          ? `/api/wallet?address=${encodeURIComponent(localWallet.address)}`
-          : "/api/wallet";
-        const res = await fetch(query);
-        if (res.ok && active) {
-          const json = (await res.json()) as {
-            wallet?: ActiveWallet & { selectedChain?: ChainId };
-            holdings?: WalletHolding[];
-            transactions?: WalletTransaction[];
-          };
-          if (json.wallet) {
-            setWallet(json.wallet);
-            if (json.wallet.selectedChain) setSelectedChain(json.wallet.selectedChain);
-            if (Array.isArray(json.holdings) && json.holdings.length > 0) {
-              setHoldings(json.holdings);
+      if (localWallet?.address) {
+        try {
+          const query = `/api/wallet?address=${encodeURIComponent(localWallet.address)}`;
+          const res = await fetch(query);
+          if (res.ok && active) {
+            const json = (await res.json()) as {
+              wallet?: ActiveWallet & { selectedChain?: ChainId };
+              holdings?: WalletHolding[];
+              transactions?: WalletTransaction[];
+            };
+            if (json.wallet) {
+              setWallet(json.wallet);
+              if (json.wallet.selectedChain) setSelectedChain(json.wallet.selectedChain);
+              if (Array.isArray(json.holdings) && json.holdings.length > 0) {
+                setHoldings(json.holdings);
+              }
+              if (Array.isArray(json.transactions)) setTransactions(json.transactions);
+              setHydrated(true);
+              return;
             }
-            if (Array.isArray(json.transactions)) setTransactions(json.transactions);
-            setHydrated(true);
-            return;
           }
+        } catch {
+          // fallback to localWallet
         }
-      } catch {
-        // fallback below
       }
 
       if (!active) return;
       if (localWallet) {
         setWallet(localWallet);
+      } else {
+        setWallet(null);
+        setHoldings(DEFAULT_HOLDINGS.map((h) => ({ ...h, balance: 0 })));
+        setTransactions([]);
       }
       setHydrated(true);
     }
