@@ -64,3 +64,13 @@ model GrantApplication {
   phone          String
   createdAt      DateTime @default(now())
 }
+
+model SupportMessage {
+  id            String   @id @default(cuid())
+  walletAddress String
+  sender        String   // "user" | "admin"
+  message       String
+  createdAt     DateTime @default(now())
+
+  @@index([walletAddress, createdAt])
+}

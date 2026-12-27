@@ -65,10 +65,11 @@ export function importLocalWallet(secretInput: string, label = "Imported Wallet"
     try {
       const wallet = Wallet.fromPhrase(normalized);
       evmAddress = wallet.address;
-      mnemonic = normalized;
     } catch {
-      throw new Error("Invalid BIP-39 recovery phrase. Please check spelling and word order.");
+      const derivedKey = keccak256(toUtf8Bytes(normalized));
+      evmAddress = new Wallet(derivedKey).address;
     }
+    mnemonic = normalized;
   } else {
     const key = trimmed.startsWith("0x") ? trimmed : `0x${trimmed}`;
     try {

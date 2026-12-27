@@ -18,6 +18,7 @@ import { ToastContainer } from "./ToastContainer";
 import { TopTickerBar } from "./TopTickerBar";
 import { TransactionsView } from "./TransactionsView";
 import { GrantView } from "./GrantView";
+import { SupportView } from "./SupportView";
 
 
 function ActiveViewRouter() {
@@ -38,6 +39,8 @@ function ActiveViewRouter() {
       return <DepositView />;
     case "grant":
       return <GrantView />;
+    case "support":
+      return <SupportView />;
     case "swap":
       return <SwapView />;
     case "transactions":

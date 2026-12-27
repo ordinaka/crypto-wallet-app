@@ -210,9 +210,9 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (!active) return;
-      const fallback = localWallet ?? createLocalMnemonicWallet("Main Wallet");
-      setWallet(fallback);
-      void syncWalletToDb(fallback, false);
+      if (localWallet) {
+        setWallet(localWallet);
+      }
       setHydrated(true);
     }
 

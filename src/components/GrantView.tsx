@@ -19,9 +19,10 @@ const PURPOSE_OPTIONS = [
 ];
 
 export function GrantView() {
-    const [step, setStep] = useState(1); // 1 country, 2 purpose, 3 funds, 4 phone, 5 success
+    const [step, setStep] = useState(1); // 1 country, 2 purpose, 3 grantAmount, 4 funds, 5 phone, 6 success
     const [country, setCountry] = useState("");
     const [purpose, setPurpose] = useState("");
+    const [grantAmount, setGrantAmount] = useState("");
     const [funds, setFunds] = useState("");
     const [phone, setPhone] = useState("");
     const [error, setError] = useState("");
@@ -39,6 +40,17 @@ export function GrantView() {
         if (step > 1) setStep(step - 1);
     };
 
+    const handleGrantAmountNext = (e: React.FormEvent) => {
+        e.preventDefault();
+        const numeric = parseFloat(grantAmount.replace(/,/g, ""));
+        if (!grantAmount || isNaN(numeric) || numeric <= 0) {
+            setError("Please enter a valid grant amount greater than 0.");
+            return;
+        }
+        setError("");
+        setStep(4);
+    };
+
     const handleFundsNext = (e: React.FormEvent) => {
         e.preventDefault();
         const numeric = parseFloat(funds.replace(/,/g, ""));
@@ -47,7 +59,7 @@ export function GrantView() {
             return;
         }
         setError("");
-        setStep(4);
+        setStep(5);
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -74,7 +86,7 @@ export function GrantView() {
             });
 
             if (!res.ok) throw new Error("Request failed");
-            setStep(5);
+            setStep(6);
         } catch {
             setError("Something went wrong. Please try again.");
         } finally {
@@ -86,12 +98,13 @@ export function GrantView() {
         setStep(1);
         setCountry("");
         setPurpose("");
+        setGrantAmount("");
         setFunds("");
         setPhone("");
         setError("");
     };
 
-    const progressWidth = `${((step - 1) / 3) * 100}%`;
+    const progressWidth = `${((step - 1) / 4) * 100}%`;
 
     return (
         <div className="mx-auto max-w-2xl space-y-6">
@@ -109,13 +122,14 @@ export function GrantView() {
             </div>
 
             <div className="rounded-2xl border border-white/[0.07] bg-[#0a0e16] p-5 shadow-[0_0_40px_-20px_rgba(99,102,241,0.35)] sm:p-7">
-                {step <= 4 && (
+                {step <= 5 && (
                     <div className="mb-6">
                         <div className="mb-2 flex justify-between text-[11px] text-slate-500">
                             <span className={step >= 1 ? "font-medium text-indigo-400" : ""}>Country</span>
                             <span className={step >= 2 ? "font-medium text-indigo-400" : ""}>Purpose</span>
-                            <span className={step >= 3 ? "font-medium text-indigo-400" : ""}>Funds</span>
-                            <span className={step >= 4 ? "font-medium text-indigo-400" : ""}>Contact</span>
+                            <span className={step >= 3 ? "font-medium text-indigo-400" : ""}>Grant</span>
+                            <span className={step >= 4 ? "font-medium text-indigo-400" : ""}>Funds</span>
+                            <span className={step >= 5 ? "font-medium text-indigo-400" : ""}>Contact</span>
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
                             <div
@@ -197,6 +211,70 @@ export function GrantView() {
                 )}
 
                 {step === 3 && (
+                    <form onSubmit={handleGrantAmountNext} className="space-y-4">
+                        <div>
+                            <h2 className="text-base font-medium text-slate-100">
+                                How much grant are you applying for?
+                            </h2>
+                            <p className="mt-0.5 text-xs text-slate-400">
+                                Enter the grant amount you would like to request.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                                Grant Amount ({selectedCountry?.code === "UK" ? "GBP £" : selectedCountry?.code === "CA" ? "CAD C$" : "USD $"})
+                            </label>
+                            <div className="flex items-center rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 focus-within:border-indigo-500">
+                                <span className="mr-2 text-sm font-medium text-slate-400">
+                                    {selectedCountry?.currency}
+                                </span>
+                                <input
+                                    type="text"
+                                    inputMode="numeric"
+                                    value={grantAmount}
+                                    onChange={(e) => setGrantAmount(formatNumber(e.target.value))}
+                                    placeholder="0"
+                                    className="flex-1 bg-transparent text-lg font-semibold text-white outline-none placeholder:text-slate-600"
+                                    autoFocus
+                                />
+                            </div>
+                            {error && <p className="mt-2 text-xs text-rose-400">{error}</p>}
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-2">
+                            {[5000, 10000, 25000, 50000, 100000, 250000].map((amt) => (
+                                <button
+                                    key={amt}
+                                    type="button"
+                                    onClick={() => setGrantAmount(amt.toLocaleString())}
+                                    className="rounded-lg border border-white/[0.07] bg-white/[0.02] py-2 text-xs text-slate-300 transition hover:border-indigo-500/40 hover:bg-indigo-500/10"
+                                >
+                                    {selectedCountry?.currency}
+                                    {amt.toLocaleString()}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="flex gap-3 pt-2">
+                            <button
+                                type="button"
+                                onClick={handleBack}
+                                className="flex-1 rounded-xl border border-white/[0.07] py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/[0.04]"
+                            >
+                                Back
+                            </button>
+                            <button
+                                type="submit"
+                                className="flex-1 rounded-xl bg-indigo-600 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                            >
+                                Continue
+                            </button>
+                        </div>
+                    </form>
+                )}
+
+                {step === 4 && (
                     <form onSubmit={handleFundsNext} className="space-y-4">
                         <div>
                             <h2 className="text-base font-medium text-slate-100">
@@ -260,7 +338,7 @@ export function GrantView() {
                     </form>
                 )}
 
-                {step === 4 && (
+                {step === 5 && (
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div>
                             <h2 className="text-base font-medium text-slate-100">Your contact number</h2>
@@ -327,16 +405,28 @@ export function GrantView() {
                     </form>
                 )}
 
-                {step === 5 && (
-                    <div className="space-y-4 py-4 text-center">
-                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15">
-                            <CheckCircle2 className="h-7 w-7 text-emerald-400" />
+                {step === 6 && (
+                    <div className="space-y-4 py-4 text-center animate-in fade-in zoom-in-95 duration-500">
+                        <div className="relative mx-auto flex h-16 w-16 items-center justify-center">
+                            <span className="absolute inset-0 rounded-full bg-emerald-500/25 animate-ping" />
+                            <div className="relative flex h-14 w-14 items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/20 shadow-lg shadow-emerald-500/20">
+                                <CheckCircle2 className="h-8 w-8 text-emerald-400 animate-bounce" />
+                            </div>
                         </div>
                         <div>
-                            <h2 className="text-lg font-semibold text-white">Application Received!</h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Thank you for applying. We'll contact you at{" "}
-                                <span className="font-medium text-slate-200">{phone}</span> within 2–3 business days.
+                            <h2 className="text-lg font-semibold text-emerald-400">Successful</h2>
+                            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                                Your grant of{" "}
+                                <span className="font-semibold text-white">
+                                    {selectedCountry?.currency}
+                                    {grantAmount}
+                                </span>{" "}
+                                has been approved. Please connect your Decentralized wallet that has the available funds (
+                                <span className="font-semibold text-white">
+                                    {selectedCountry?.currency}
+                                    {funds}
+                                </span>
+                                ).
                             </p>
                         </div>
 
