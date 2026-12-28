@@ -54,7 +54,7 @@ const MENU_ITEMS: NavItem[] = [
 const TOOL_ITEMS: NavItem[] = [
   { id: "market", label: "Crypto Market", icon: LineChart },
   { id: "stocks", label: "Stocks Market", icon: TrendingUp },
-  { id: "grant", label: "grant", icon: Award },
+  { id: "grant", label: "Grant", icon: Award },
   { id: "support", label: "Customer Care", icon: MessageSquare },
   { id: "security", label: "Security & Keys", icon: KeyRound },
 ];
