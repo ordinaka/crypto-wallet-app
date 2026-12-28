@@ -72,6 +72,19 @@ export function Sparkline({
   );
 }
 
+const COIN_ICON_URLS: Record<string, string> = {
+  BTC: "https://assets.coincap.io/assets/icons/btc@2x.png",
+  ETH: "https://assets.coincap.io/assets/icons/eth@2x.png",
+  USDT: "https://assets.coincap.io/assets/icons/usdt@2x.png",
+  USDC: "https://assets.coincap.io/assets/icons/usdc@2x.png",
+  BNB: "https://assets.coincap.io/assets/icons/bnb@2x.png",
+  XRP: "https://assets.coincap.io/assets/icons/xrp@2x.png",
+  SOL: "https://assets.coincap.io/assets/icons/sol@2x.png",
+  DOGE: "https://assets.coincap.io/assets/icons/doge@2x.png",
+  ADA: "https://assets.coincap.io/assets/icons/ada@2x.png",
+  LTC: "https://assets.coincap.io/assets/icons/ltc@2x.png",
+};
+
 interface CoinBadgeProps {
   symbol: string;
   color: string;
@@ -79,6 +92,8 @@ interface CoinBadgeProps {
 }
 
 export function CoinBadge({ symbol, color, size = "md" }: CoinBadgeProps) {
+  const [imgError, setImgError] = React.useState(false);
+
   const sizeClass =
     size === "xs"
       ? "h-4 w-4 text-[8px]"
@@ -87,6 +102,19 @@ export function CoinBadge({ symbol, color, size = "md" }: CoinBadgeProps) {
       : size === "lg"
       ? "h-10 w-10 text-xs"
       : "h-8 w-8 text-[11px]";
+
+  const iconUrl = COIN_ICON_URLS[symbol.toUpperCase()];
+
+  if (iconUrl && !imgError) {
+    return (
+      <img
+        src={iconUrl}
+        alt={symbol}
+        onError={() => setImgError(true)}
+        className={`shrink-0 rounded-full object-cover ring-1 ring-white/15 ${sizeClass}`}
+      />
+    );
+  }
 
   return (
     <span

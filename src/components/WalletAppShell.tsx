@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
+import { ArrowLeftRight, ArrowUpRight, LayoutDashboard, LineChart, Wallet } from "lucide-react";
 import { useWallet, WalletProvider } from "@/context/WalletContext";
 import { ConnectWalletView } from "./ConnectWalletView";
 import { DashboardView } from "./DashboardView";
@@ -78,13 +79,47 @@ export function WalletAppShell() {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <TopTickerBar onOpenMobileMenu={() => setMobileMenuOpen(true)} />
-          <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6">
+          <main className="mx-auto w-full max-w-[1440px] flex-1 p-3 pb-24 sm:p-6 lg:pb-6">
             <ActiveViewRouter />
           </main>
         </div>
 
+        <MobileBottomNav />
         <ToastContainer />
       </div>
     </WalletProvider>
+  );
+}
+
+function MobileBottomNav() {
+  const { activeSection, setActiveSection } = useWallet();
+  const items = [
+    { id: "dashboard" as const, label: "Home", icon: LayoutDashboard },
+    { id: "wallet" as const, label: "Wallet", icon: Wallet },
+    { id: "swap" as const, label: "Swap", icon: ArrowLeftRight },
+    { id: "send" as const, label: "Send", icon: ArrowUpRight },
+    { id: "market" as const, label: "Market", icon: LineChart },
+  ];
+
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-white/[0.08] bg-[#080b11]/95 px-2 py-2 backdrop-blur-xl lg:hidden">
+      {items.map((item) => {
+        const Icon = item.icon;
+        const active = activeSection === item.id;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setActiveSection(item.id)}
+            className={`flex flex-col items-center gap-1 rounded-xl px-3 py-1 text-[10px] font-medium transition ${
+              active ? "text-indigo-400" : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <Icon className="h-4 w-4" />
+            <span>{item.label}</span>
+          </button>
+        );
+      })}
+    </nav>
   );
 }
