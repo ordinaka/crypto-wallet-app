@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   ArrowDownLeft,
   ArrowLeftRight,
   ArrowUpDown,
   ArrowUpRight,
+  Award,
   Check,
   Clock,
   Copy,
@@ -185,8 +186,56 @@ export function DashboardView() {
 
   const nonZeroCount = holdings.filter((h) => h.balance > 0).length;
 
+  const [appliedGrant, setAppliedGrant] = useState<{
+    grantAmount: string;
+    currency: string;
+    purpose?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("grant_application_summary");
+      if (raw) {
+        setAppliedGrant(JSON.parse(raw));
+      }
+    } catch {
+      // ignore invalid storage
+    }
+  }, []);
+
   return (
     <div className="space-y-5">
+      {appliedGrant && (
+        <div className="obsidian-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.06] px-5 py-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-300">
+              <Award className="h-5 w-5" />
+            </span>
+            <div>
+              <div className="flex items-center gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                  Approved Grant
+                </p>
+                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                  Approved
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-slate-400">
+                {appliedGrant.purpose || "Grant Application"}
+              </p>
+            </div>
+          </div>
+          <div className="text-right">
+            <p className="text-[11px] uppercase tracking-wider text-slate-400">
+              Grant Amount
+            </p>
+            <p className="text-xl font-bold text-white">
+              {appliedGrant.currency}
+              {appliedGrant.grantAmount}
+            </p>
+          </div>
+        </div>
+      )}
       {/* Top Row: Portfolio Hero + Vault Card (matching screenshot) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Portfolio Hero */}

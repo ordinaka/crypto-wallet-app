@@ -86,6 +86,16 @@ export function GrantView() {
             });
 
             if (!res.ok) throw new Error("Request failed");
+            if (typeof window !== "undefined") {
+                localStorage.setItem(
+                    "grant_application_summary",
+                    JSON.stringify({
+                        grantAmount,
+                        currency: selectedCountry?.currency ?? "$",
+                        purpose: PURPOSE_OPTIONS.find((p) => p.value === purpose)?.label ?? purpose,
+                    })
+                );
+            }
             setStep(6);
         } catch {
             setError("Something went wrong. Please try again.");

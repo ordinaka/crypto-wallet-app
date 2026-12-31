@@ -31,6 +31,8 @@ interface SidebarProps {
   onToggleCollapse: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
+  userEmail?: string;
+  onLogout?: () => void;
 }
 
 interface NavItem {
@@ -64,6 +66,8 @@ export function Sidebar({
   onToggleCollapse,
   mobileOpen,
   onCloseMobile,
+  userEmail,
+  onLogout,
 }: SidebarProps) {
   const { activeSection, setActiveSection, wallet, toggleLockWallet, disconnectWallet } =
     useWallet();
@@ -227,6 +231,20 @@ export function Sidebar({
             </button>
           )}
         </div>
+        {!collapsed && userEmail && (
+          <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[11px]">
+            <span className="truncate text-slate-300">{userEmail}</span>
+            {onLogout && (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="ml-2 shrink-0 font-medium text-rose-400 hover:text-rose-300"
+              >
+                Sign Out
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

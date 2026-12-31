@@ -3,6 +3,8 @@
 import React, { useCallback, useState } from "react";
 import { ArrowLeftRight, ArrowUpRight, LayoutDashboard, LineChart, Wallet } from "lucide-react";
 import { useWallet, WalletProvider } from "@/context/WalletContext";
+import { OnboardingSlider } from "./OnboardingSlider";
+import { PinLockScreen } from "./PinLockScreen";
 import { ConnectWalletView } from "./ConnectWalletView";
 import { DashboardView } from "./DashboardView";
 import { DepositView } from "./DepositView";
@@ -61,14 +63,27 @@ export function WalletAppShell() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
+  const [showOnboarding, setShowOnboarding] = useState(true);
+  const [pinUnlocked, setPinUnlocked] = useState(false);
 
   const handleSplashComplete = useCallback(() => {
     setShowSplash(false);
   }, []);
 
+  if (showSplash) {
+    return <SplashScreen durationMs={4000} onComplete={handleSplashComplete} />;
+  }
+
+  if (showOnboarding) {
+    return <OnboardingSlider onComplete={() => setShowOnboarding(false)} />;
+  }
+
+  if (!pinUnlocked) {
+    return <PinLockScreen onUnlock={() => setPinUnlocked(true)} />;
+  }
+
   return (
     <WalletProvider>
-      {showSplash && <SplashScreen durationMs={4000} onComplete={handleSplashComplete} />}
       <div className="flex min-h-screen bg-[#06080d] text-slate-100">
         <Sidebar
           collapsed={sidebarCollapsed}
