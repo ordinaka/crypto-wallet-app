@@ -146,18 +146,7 @@ export function OnboardingSlider({ onComplete }: OnboardingSliderProps) {
     <div
       className={`relative flex min-h-screen flex-col justify-between overflow-hidden bg-gradient-to-br ${current.bgGradient} px-5 py-6 text-white transition-all duration-500 sm:px-10 sm:py-8`}
     >
-      {current.bgImage && (
-        <>
-          <img
-            src={current.bgImage}
-            alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity duration-500"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/75" />
-        </>
-      )}
-
-      {/* Layered Geometric Shapes (Zerion-inspired) */}
+      {/* Smooth High-Res Gradient Canvas (never pixelates) */}
       <div
         className={`pointer-events-none absolute -left-24 top-16 h-[520px] w-[360px] -rotate-12 rounded-[64px] ${current.accent1} transition-all duration-500`}
       />
@@ -206,7 +195,19 @@ export function OnboardingSlider({ onComplete }: OnboardingSliderProps) {
         </h1>
         <p className="mt-3 max-w-xs text-sm font-medium text-white/85">{current.subtitle}</p>
 
-        <div className="my-8 flex items-center justify-center">{current.illustration}</div>
+        <div className="my-8 flex w-full items-center justify-center">
+          {current.bgImage ? (
+            <div className="relative w-full max-w-xs overflow-hidden rounded-3xl border border-white/15 bg-black/30 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)]">
+              <img
+                src={current.bgImage}
+                alt={current.title}
+                className="h-52 w-full object-cover object-center"
+              />
+            </div>
+          ) : (
+            current.illustration
+          )}
+        </div>
       </div>
 
       {/* Bottom Controls (No Create/Import Wallet buttons) */}
