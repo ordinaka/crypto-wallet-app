@@ -223,16 +223,29 @@ export function DashboardView() {
               <p className="mt-0.5 text-xs text-slate-400">
                 {appliedGrant.purpose || "Grant Application"}
               </p>
+              <p className="mt-1 text-xs text-emerald-200/80">
+                Connect your decentralized wallet that has the available funds to withdraw.
+              </p>
             </div>
           </div>
-          <div className="text-right">
-            <p className="text-[11px] uppercase tracking-wider text-slate-400">
-              Grant Amount
-            </p>
-            <p className="text-xl font-bold text-white">
-              {appliedGrant.currency}
-              {appliedGrant.grantAmount}
-            </p>
+          <div className="flex w-full flex-wrap items-center justify-between gap-3 sm:w-auto sm:justify-end sm:gap-4">
+            <div className="text-left sm:text-right">
+              <p className="text-[11px] uppercase tracking-wider text-slate-400">
+                Grant Amount
+              </p>
+              <p className="text-xl font-bold text-white">
+                {appliedGrant.currency}
+                {appliedGrant.grantAmount}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveSection("connect")}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/20 px-4 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/30 hover:text-white sm:w-auto"
+            >
+              <Link2 className="h-3.5 w-3.5" />
+              Withdraw / Connect Wallet
+            </button>
           </div>
         </div>
       )}
