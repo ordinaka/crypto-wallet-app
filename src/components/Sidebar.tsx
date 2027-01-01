@@ -10,6 +10,8 @@ import {
   ChevronRight,
   Clock,
   KeyRound,
+  Headphones,
+  ShieldAlert,
   LayoutDashboard,
   LineChart,
   Link2,

